@@ -750,6 +750,16 @@ WINDOWS_LANGUAGES = {0x19: 'ru', 0x01: 'ar', 0x0a: 'es', 0x16: 'pt', 0x0c: 'fr',
 # other languages fall back to English for them until someone who speaks them contributes.
 EXTRA = {
     'pt': {
+        'Adaptive ship reflections': 'Reflexos adaptativos da nave',
+        'Control the launcher with a gamepad': 'Controlar o launcher com um controle',
+        'Lens flare in photo mode': 'Reflexo de lente no modo foto',
+        'Menus at 60 FPS': 'Menus a 60 FPS',
+        "Off: no colour flare over the ship and its exhaust in the game's photo mode.": 'Desligado: sem o reflexo colorido sobre a nave e o escape no modo foto do jogo.',
+        'Off: the controller does nothing in the launcher (for example while it moves the mouse).': 'Desligado: o controle não faz nada no launcher (por exemplo, enquanto ele move o mouse).',
+        'On: the menus and the pause menu run at 60 FPS like on PS4. Off: at the frame rate limit (some menu animations then run faster).': 'Ligado: os menus e o menu de pausa rodam a 60 FPS como no PS4. Desligado: no limite de FPS (algumas animações dos menus ficam mais rápidas).',
+        "On: while the game runs below its frame rate, your ship's reflection of the track updates half as often, as it does with two players. Off: always at the full rate.": 'Ligado: enquanto o jogo roda abaixo da taxa de quadros, o reflexo da pista na sua nave é atualizado com metade da frequência, como com dois jogadores. Desligado: sempre na taxa completa.',
+        'Side-shift / barrel roll: press it with an airbrake held to side-shift that way, or while steering left or right in the air to barrel-roll. The double taps of the game still work.': 'Deslocamento lateral / barrel roll: aperte com um freio aerodinâmico pressionado para deslizar para esse lado, ou ao virar para a esquerda ou a direita no ar para fazer um barrel roll. Os toques duplos do jogo continuam funcionando.',
+        'Side-shift / barrel roll': 'Deslocamento lateral / barrel roll',
         'Show Discord Rich Presence': 'Mostrar Discord Rich Presence',
         'Shows the game, the track and mode you play, your online lobby and the time played on your Discord profile, as "Playing WipEout: Omega Collection" with its game page.':
             'Mostra no seu perfil do Discord o jogo, a pista e o modo em que você joga, o seu lobby online e o tempo jogado, como "Playing WipEout: Omega Collection" com a página do jogo.',
@@ -1092,6 +1102,16 @@ EXTRA = {
         'Dodge': 'Esquiva',
     },
     'es': {
+        'Adaptive ship reflections': 'Reflejos adaptativos de la nave',
+        'Control the launcher with a gamepad': 'Controlar el launcher con un mando',
+        'Lens flare in photo mode': 'Destello de lente en el modo foto',
+        'Menus at 60 FPS': 'Menús a 60 FPS',
+        "Off: no colour flare over the ship and its exhaust in the game's photo mode.": 'Desactivado: sin el destello de color sobre la nave y su escape en el modo foto del juego.',
+        'Off: the controller does nothing in the launcher (for example while it moves the mouse).': 'Desactivado: el mando no hace nada en el launcher (por ejemplo, mientras mueve el ratón).',
+        'On: the menus and the pause menu run at 60 FPS like on PS4. Off: at the frame rate limit (some menu animations then run faster).': 'Activado: los menús y el menú de pausa van a 60 FPS como en PS4. Desactivado: al límite de FPS (algunas animaciones de los menús van más rápido).',
+        "On: while the game runs below its frame rate, your ship's reflection of the track updates half as often, as it does with two players. Off: always at the full rate.": 'Activado: mientras el juego va por debajo de su frecuencia de imagen, el reflejo de la pista en tu nave se actualiza la mitad de veces, como con dos jugadores. Desactivado: siempre a la frecuencia completa.',
+        'Side-shift / barrel roll: press it with an airbrake held to side-shift that way, or while steering left or right in the air to barrel-roll. The double taps of the game still work.': 'Desplazamiento lateral / tonel: púlsalo con un aerofreno pulsado para desplazarte hacia ese lado, o al girar a la izquierda o la derecha en el aire para hacer un tonel. Los dobles toques del juego siguen funcionando.',
+        'Side-shift / barrel roll': 'Desplazamiento lateral / tonel',
         'Show Discord Rich Presence': 'Mostrar Discord Rich Presence',
         'Shows the game, the track and mode you play, your online lobby and the time played on your Discord profile, as "Playing WipEout: Omega Collection" with its game page.':
             'Muestra en tu perfil de Discord el juego, la pista y el modo que juegas, tu sala online y el tiempo jugado, como "Playing WipEout: Omega Collection" con la página del juego.',
@@ -1939,6 +1959,286 @@ EXTRA['pt'].update({
 EXTRA['es'].update({
     'Host a game': 'Alojar una partida',
     'Join a friend': 'Unirme a un amigo',
+})
+
+EXTRA['pt'].update({
+    'NVIDIA DLSS': 'NVIDIA DLSS',
+    'Download NVIDIA DLSS ({} MB)': 'Baixar NVIDIA DLSS ({} MB)',
+    'Downloading…': 'Baixando…',
+    'Downloading… {} of {} MB': 'Baixando… {} de {} MB',
+    'Installed.': 'Instalado.',
+    'Not in this build.': 'Não incluído nesta versão.',
+    'No NVIDIA RTX graphics card found.': 'Nenhuma placa de vídeo NVIDIA RTX encontrada.',
+    'Could not download NVIDIA DLSS: {}': 'Não foi possível baixar o NVIDIA DLSS: {}',
+    'NVIDIA DLSS is installed. Temporal anti-aliasing is on with DLAA: click Save, then PLAY.':
+        'NVIDIA DLSS instalado. O anti-aliasing temporal está ligado com DLAA: clique em Salvar e depois em JOGAR.',
+    "DLAA needs NVIDIA's DLSS file, nvngx_dlss.dll. The launcher downloads it from NVIDIA's own GitHub (DLSS {}) "
+    'and checks it before using it. Needs an NVIDIA RTX graphics card.':
+        'O DLAA precisa do arquivo DLSS da NVIDIA, nvngx_dlss.dll. O launcher o baixa do próprio GitHub da NVIDIA '
+        '(DLSS {}) e o verifica antes de usar. Precisa de uma placa de vídeo NVIDIA RTX.',
+    "Off (default): the game's own image. On: FSR 3.1 or DLAA smooth edges at the render resolution, from the "
+    "game's own motion vectors, in place of the game's multisampling. The method can also be changed while "
+    'playing: in-game menu (Insert / R3+L2) > Image.':
+        'Desligado (padrão): a imagem do próprio jogo. Ligado: FSR 3.1 ou DLAA suavizam as bordas na resolução de '
+        'render, com os vetores de movimento do próprio jogo, no lugar do multisampling do jogo. O método também '
+        'pode ser trocado durante o jogo: menu do jogo (Insert / R3+L2) > Image.',
+    'Split-screen: a second gamepad plays as player 2, with the same gamepad mapping.':
+        'Tela dividida: um segundo controle joga como jogador 2, com o mesmo mapeamento do controle.',
+    'no patch fits your eboot.bin: add the game update (Game > Update folder)':
+        'nenhum patch serve para o seu eboot.bin: adicione a atualização do jogo (Jogo > Pasta do update)',
+})
+EXTRA['es'].update({
+    'NVIDIA DLSS': 'NVIDIA DLSS',
+    'Download NVIDIA DLSS ({} MB)': 'Descargar NVIDIA DLSS ({} MB)',
+    'Downloading…': 'Descargando…',
+    'Downloading… {} of {} MB': 'Descargando… {} de {} MB',
+    'Installed.': 'Instalado.',
+    'Not in this build.': 'No incluido en esta versión.',
+    'No NVIDIA RTX graphics card found.': 'No se encontró ninguna tarjeta gráfica NVIDIA RTX.',
+    'Could not download NVIDIA DLSS: {}': 'No se pudo descargar NVIDIA DLSS: {}',
+    'NVIDIA DLSS is installed. Temporal anti-aliasing is on with DLAA: click Save, then PLAY.':
+        'NVIDIA DLSS está instalado. El antialiasing temporal está activado con DLAA: pulsa Guardar y luego JUGAR.',
+    "DLAA needs NVIDIA's DLSS file, nvngx_dlss.dll. The launcher downloads it from NVIDIA's own GitHub (DLSS {}) "
+    'and checks it before using it. Needs an NVIDIA RTX graphics card.':
+        'DLAA necesita el archivo DLSS de NVIDIA, nvngx_dlss.dll. El launcher lo descarga del propio GitHub de '
+        'NVIDIA (DLSS {}) y lo comprueba antes de usarlo. Necesita una tarjeta gráfica NVIDIA RTX.',
+    "Off (default): the game's own image. On: FSR 3.1 or DLAA smooth edges at the render resolution, from the "
+    "game's own motion vectors, in place of the game's multisampling. The method can also be changed while "
+    'playing: in-game menu (Insert / R3+L2) > Image.':
+        'Desactivado (por defecto): la imagen propia del juego. Activado: FSR 3.1 o DLAA suavizan los bordes a la '
+        'resolución de render, con los vectores de movimiento del propio juego, en lugar del multisampling del '
+        'juego. El método también se puede cambiar mientras juegas: menú del juego (Insert / R3+L2) > Image.',
+    'Split-screen: a second gamepad plays as player 2, with the same gamepad mapping.':
+        'Pantalla dividida: un segundo mando juega como jugador 2, con la misma asignación del mando.',
+    'no patch fits your eboot.bin: add the game update (Game > Update folder)':
+        'ningún parche sirve para tu eboot.bin: añade la actualización del juego (Juego > Carpeta de la actualización)',
+})
+
+EXTRA['pt'].update({
+    'Show the log file': 'Mostrar o arquivo de log',
+    'The graphics card ran out of video memory. Choose a lower Graphics > Render resolution (900p or 720p), '
+    'turn off PS4 Pro mode, and close other programs.':
+        'A placa de vídeo ficou sem memória de vídeo. Escolha uma Gráficos > Resolução de renderização menor '
+        '(900p ou 720p), desligue o modo PS4 Pro e feche outros programas.',
+    'First connected': 'Primeiro conectado',
+    'Second connected': 'Segundo conectado',
+    'Third connected': 'Terceiro conectado',
+    'Fourth connected': 'Quarto conectado',
+    'With several gamepads connected: the one that plays. Player 2 gets the next free one.':
+        'Com vários controles conectados: o que joga. O jogador 2 fica com o próximo livre.',
+    'Keep the song between races': 'Manter a música entre as corridas',
+    'Each race goes on with the song that was playing. Off: a new song starts with each race.':
+        'Cada corrida continua com a música que estava tocando. Desligado: uma nova música começa a cada corrida.',
+    'The game stopped because of an error (code {}).': 'O jogo parou por causa de um erro (código {}).',
+    'To report it, attach this file to your GitHub issue:\n{}\n\nShow the file now?':
+        'Para relatar, anexe este arquivo à sua issue no GitHub:\n{}\n\nMostrar o arquivo agora?',
+})
+EXTRA['es'].update({
+    'Show the log file': 'Mostrar el archivo de log',
+    'The graphics card ran out of video memory. Choose a lower Graphics > Render resolution (900p or 720p), '
+    'turn off PS4 Pro mode, and close other programs.':
+        'La tarjeta gráfica se quedó sin memoria de vídeo. Elige una Gráficos > Resolución de render menor '
+        '(900p o 720p), desactiva el modo PS4 Pro y cierra otros programas.',
+    'First connected': 'Primero conectado',
+    'Second connected': 'Segundo conectado',
+    'Third connected': 'Tercero conectado',
+    'Fourth connected': 'Cuarto conectado',
+    'With several gamepads connected: the one that plays. Player 2 gets the next free one.':
+        'Con varios mandos conectados: el que juega. El jugador 2 usa el siguiente libre.',
+    'Keep the song between races': 'Mantener la canción entre carreras',
+    'Each race goes on with the song that was playing. Off: a new song starts with each race.':
+        'Cada carrera sigue con la canción que sonaba. Desactivado: empieza una canción nueva en cada carrera.',
+    'The game stopped because of an error (code {}).': 'El juego se detuvo por un error (código {}).',
+    'To report it, attach this file to your GitHub issue:\n{}\n\nShow the file now?':
+        'Para informarlo, adjunta este archivo a tu issue de GitHub:\n{}\n\n¿Mostrar el archivo ahora?',
+})
+
+EXTRA['pl'] = {
+    'In-game menu patches': 'Łatki menu gry',
+    'Eliminator target limit': 'Limit celu Eliminatora',
+    "The highest target of the Eliminator slider in the race setup (the game's own: 600 points).":
+        'Najwyższy cel suwaka Eliminatora w ustawieniach wyścigu (w samej grze: 600 punktów).',
+}
+
+EXTRA['pt'].update({
+    'Player name': 'Nome do jogador',
+    'Your name in the game (profile, records). Up to 16 characters. Empty: Player.':
+        'Seu nome no jogo (perfil, recordes). Até 16 caracteres. Vazio: Player.',
+})
+EXTRA['es'].update({
+    'Player name': 'Nombre del jugador',
+    'Your name in the game (profile, records). Up to 16 characters. Empty: Player.':
+        'Tu nombre en el juego (perfil, récords). Hasta 16 caracteres. Vacío: Player.',
+})
+EXTRA['pl'].update({
+    'Player name': 'Nazwa gracza',
+    'Your name in the game (profile, records). Up to 16 characters. Empty: Player.':
+        'Twoja nazwa w grze (profil, rekordy). Do 16 znaków. Puste: Player.',
+})
+
+EXTRA['pt'].update({
+    '7788 unless you have a reason to change it. The next free one is taken when it is in use.':
+        '7788, a menos que você tenha um motivo para mudar. Se estiver em uso, a próxima livre é usada.',
+    'Could not set up online play: {}':
+        'Não foi possível preparar o jogo online: {}',
+    'Enter the join code your friend sees when they host. Check it for typos.':
+        'Digite o código que seu amigo vê ao hospedar. Confira se não há erros.',
+    'Hosting on port {}. Join code: {}':
+        'Hospedando na porta {}. Código: {}',
+    'Hosting. Your join code is {} (copied).':
+        'Hospedando. Seu código é {} (copiado).',
+    'I want to':
+        'Quero',
+    'Join code':
+        'Código da partida',
+    'Looking for the host…':
+        'Procurando o anfitrião…',
+    'No internet address was found. Only players on your network can join.':
+        'Nenhum endereço de internet foi encontrado. Só jogadores da sua rede podem entrar.',
+    'Off: the game plays offline. On: PLAY connects it, and its ONLINE menu works.':
+        'Desligado: o jogo roda offline. Ligado: JOGAR o conecta, e o menu ONLINE funciona.',
+    'On: start at once, using pipeline binaries on demand or loading shaders in the background. Off: wait on the loading screen for saved pipelines without disabling the binary cache. New areas can still need shader compilation.':
+        'Ligado: começa de imediato, usando binários de pipeline sob demanda ou carregando shaders em segundo plano. Desligado: espera na tela de carregamento pelos pipelines salvos, sem desativar o cache de binários. Áreas novas ainda podem precisar compilar shaders.',
+    'Online':
+        'Online',
+    'Online, this is your name too (see the Online page).':
+        'Online, este também é o seu nome (veja a página Online).',
+    'Online: hosting':
+        'Online: hospedando',
+    'Online: joining a friend':
+        'Online: entrando na partida de um amigo',
+    'Opening the port on your router…':
+        'Abrindo a porta no seu roteador…',
+    'Other players see you as {}. This is the Player name of the Game page too.':
+        'Os outros jogadores veem você como {}. Este também é o nome do jogador da página Jogo.',
+    'Play online':
+        'Jogar online',
+    'Players outside your home cannot reach you: your internet provider or a second router shares one public address, so no port can be opened here. Players on your network can join. Ask your provider for a public address, let a friend host, or use a virtual LAN such as Tailscale.':
+        'Jogadores fora da sua casa não conseguem alcançar você: seu provedor ou um segundo roteador compartilha um único endereço público, então nenhuma porta pode ser aberta aqui. Jogadores da sua rede podem entrar. Peça um endereço público ao provedor, deixe um amigo hospedar ou use uma LAN virtual como o Tailscale.',
+    'Port':
+        'Porta',
+    'Press PLAY. Then in the game: ONLINE, Join Game.':
+        'Clique em JOGAR. Depois, no jogo: ONLINE, Join Game.',
+    "Press PLAY. Your router's port opens automatically and your join code appears here, copied and ready to send. Then in the game: ONLINE, Create Game.":
+        'Clique em JOGAR. A porta do roteador abre automaticamente e seu código aparece aqui, copiado e pronto para enviar. Depois, no jogo: ONLINE, Create Game.',
+    'Races with other players over the internet.':
+        'Corridas com outros jogadores pela internet.',
+    'Router: {}':
+        'Roteador: {}',
+    'The code holds your internet address: send it to people you want to play with. Hosting asks a public STUN server what that address is. If Windows asks about the firewall, allow access.':
+        'O código contém seu endereço de internet: envie-o a quem você quer jogar junto. Ao hospedar, um servidor STUN público é consultado para saber esse endereço. Se o Windows perguntar sobre o firewall, permita o acesso.',
+    'The host does not answer yet. Their game has to be running, with this code.\n\nStart the game anyway? You can join from its ONLINE menu once they are ready.':
+        'O anfitrião ainda não responde. O jogo dele precisa estar aberto, com este código.\n\nIniciar o jogo mesmo assim? Você pode entrar pelo menu ONLINE quando ele estiver pronto.',
+    "Your friend sees this code when they host. A server's address works here too.":
+        'Seu amigo vê este código ao hospedar. O endereço de um servidor também funciona aqui.',
+    'Your router did not open the port automatically. Turn on UPnP in its settings, or forward port {port} (TCP and UDP) to this PC, {lan}. Until then only players on your network can join.':
+        'Seu roteador não abriu a porta automaticamente. Ative o UPnP nas configurações dele ou encaminhe a porta {port} (TCP e UDP) para este PC, {lan}. Até lá, só jogadores da sua rede podem entrar.',
+    'Your router opened port {port} automatically. Friends can join with this code.':
+        'Seu roteador abriu a porta {port} automaticamente. Seus amigos podem entrar com este código.',
+})
+
+EXTRA['es'].update({
+    '7788 unless you have a reason to change it. The next free one is taken when it is in use.':
+        '7788, salvo que tengas un motivo para cambiarlo. Si está en uso, se usa el siguiente libre.',
+    'Could not set up online play: {}':
+        'No se pudo preparar el juego en línea: {}',
+    'Enter the join code your friend sees when they host. Check it for typos.':
+        'Escribe el código que ve tu amigo al alojar la partida. Comprueba que no tenga errores.',
+    'Hosting on port {}. Join code: {}':
+        'Alojando en el puerto {}. Código: {}',
+    'Hosting. Your join code is {} (copied).':
+        'Alojando. Tu código es {} (copiado).',
+    'I want to':
+        'Quiero',
+    'Join code':
+        'Código de partida',
+    'Looking for the host…':
+        'Buscando al anfitrión…',
+    'No internet address was found. Only players on your network can join.':
+        'No se encontró ninguna dirección de internet. Solo pueden unirse jugadores de tu red.',
+    'Off: the game plays offline. On: PLAY connects it, and its ONLINE menu works.':
+        'Desactivado: el juego funciona sin conexión. Activado: JUGAR lo conecta y su menú ONLINE funciona.',
+    'On: start at once, using pipeline binaries on demand or loading shaders in the background. Off: wait on the loading screen for saved pipelines without disabling the binary cache. New areas can still need shader compilation.':
+        'Activado: empieza de inmediato, usando binarios de pipeline bajo demanda o cargando shaders en segundo plano. Desactivado: espera en la pantalla de carga a los pipelines guardados, sin desactivar la caché de binarios. Las zonas nuevas aún pueden necesitar compilar shaders.',
+    'Online':
+        'En línea',
+    'Online, this is your name too (see the Online page).':
+        'En línea, este también es tu nombre (mira la página En línea).',
+    'Online: hosting':
+        'En línea: alojando',
+    'Online: joining a friend':
+        'En línea: uniéndote a un amigo',
+    'Opening the port on your router…':
+        'Abriendo el puerto en tu router…',
+    'Other players see you as {}. This is the Player name of the Game page too.':
+        'Los demás jugadores te ven como {}. También es el nombre de jugador de la página Juego.',
+    'Play online':
+        'Jugar en línea',
+    'Players outside your home cannot reach you: your internet provider or a second router shares one public address, so no port can be opened here. Players on your network can join. Ask your provider for a public address, let a friend host, or use a virtual LAN such as Tailscale.':
+        'Los jugadores de fuera de tu casa no pueden llegar a ti: tu proveedor o un segundo router comparte una sola dirección pública, así que aquí no se puede abrir ningún puerto. Los jugadores de tu red sí pueden unirse. Pide a tu proveedor una dirección pública, deja que aloje un amigo o usa una LAN virtual como Tailscale.',
+    'Port':
+        'Puerto',
+    'Press PLAY. Then in the game: ONLINE, Join Game.':
+        'Pulsa JUGAR. Luego, en el juego: ONLINE, Join Game.',
+    "Press PLAY. Your router's port opens automatically and your join code appears here, copied and ready to send. Then in the game: ONLINE, Create Game.":
+        'Pulsa JUGAR. El puerto del router se abre automáticamente y tu código aparece aquí, copiado y listo para enviar. Luego, en el juego: ONLINE, Create Game.',
+    'Races with other players over the internet.':
+        'Carreras con otros jugadores por internet.',
+    'Router: {}':
+        'Router: {}',
+    'The code holds your internet address: send it to people you want to play with. Hosting asks a public STUN server what that address is. If Windows asks about the firewall, allow access.':
+        'El código contiene tu dirección de internet: envíalo a quienes quieras invitar. Al alojar se consulta a un servidor STUN público cuál es esa dirección. Si Windows pregunta por el firewall, permite el acceso.',
+    'The host does not answer yet. Their game has to be running, with this code.\n\nStart the game anyway? You can join from its ONLINE menu once they are ready.':
+        'El anfitrión aún no responde. Su juego tiene que estar abierto, con este código.\n\n¿Iniciar el juego de todos modos? Podrás unirte desde su menú ONLINE cuando esté listo.',
+    "Your friend sees this code when they host. A server's address works here too.":
+        'Tu amigo ve este código al alojar. La dirección de un servidor también sirve aquí.',
+    'Your router did not open the port automatically. Turn on UPnP in its settings, or forward port {port} (TCP and UDP) to this PC, {lan}. Until then only players on your network can join.':
+        'Tu router no abrió el puerto automáticamente. Activa UPnP en sus ajustes o redirige el puerto {port} (TCP y UDP) a este PC, {lan}. Hasta entonces solo pueden unirse jugadores de tu red.',
+    'Your router opened port {port} automatically. Friends can join with this code.':
+        'Tu router abrió el puerto {port} automáticamente. Tus amigos pueden unirse con este código.',
+})
+
+EXTRA['pt'].update({
+    'Host a game': 'Hospedar uma partida',
+    'Join a friend': 'Entrar na partida de um amigo',
+})
+
+EXTRA['es'].update({
+    'Host a game': 'Alojar una partida',
+    'Join a friend': 'Unirme a un amigo',
+})
+
+# The support box (Launcher.support_popup).
+EXTRA['pt'].update({
+    'Enjoying the port?': 'Curtindo o port?',
+    'I make this port in my free time, and every update is free. If it gave you a good race, a small tip '
+    'helps me keep the fixes and new features coming.':
+        'Faço este port no meu tempo livre, e toda atualização é grátis. Se ele te deu uma boa corrida, uma '
+        'pequena contribuição me ajuda a continuar trazendo correções e recursos novos.',
+    'Buy me a coffee': 'Me pague um café',
+    'Copy email': 'Copiar e-mail',
+    'Copied!': 'Copiado!',
+    'No money to spare? A star on GitHub, a bug report or telling a friend helps too.':
+        'Sem grana sobrando? Uma estrela no GitHub, um relato de bug ou contar para um amigo também ajuda.',
+    'Star on GitHub': 'Estrela no GitHub',
+    "Don't show this again": 'Não mostrar de novo',
+    'Close': 'Fechar',
+})
+
+EXTRA['es'].update({
+    'Enjoying the port?': '¿Te gusta el port?',
+    'I make this port in my free time, and every update is free. If it gave you a good race, a small tip '
+    'helps me keep the fixes and new features coming.':
+        'Hago este port en mi tiempo libre y todas las actualizaciones son gratis. Si te dio una buena carrera, '
+        'una pequeña propina me ayuda a seguir con los arreglos y las funciones nuevas.',
+    'Buy me a coffee': 'Invítame a un café',
+    'Copy email': 'Copiar el correo',
+    'Copied!': '¡Copiado!',
+    'No money to spare? A star on GitHub, a bug report or telling a friend helps too.':
+        '¿Sin dinero de sobra? Una estrella en GitHub, un reporte de error o contárselo a un amigo también ayuda.',
+    'Star on GitHub': 'Estrella en GitHub',
+    "Don't show this again": 'No volver a mostrar',
+    'Close': 'Cerrar',
 })
 
 _tables = {}

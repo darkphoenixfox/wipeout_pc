@@ -165,9 +165,10 @@ class HiddenUpscalingTest(LauncherOverTemporaryFiles):
 
     def test_hidden_settings_are_preserved_without_migration(self):
         before, _lines = launcher.load_ini()
-        for key in ('upscaler', 'preset', 'fsr1', 'sharpen', 'sharpness', 'rcas',
-                    'rcas_strength', 'object_motion', 'live_resolution',
-                    'experimental_upscaler'):
+        # upscaler, preset and experimental_upscaler are on the Graphics page since WipEout's
+        # anti-aliasing (bd230e1); the rest stay hidden.
+        for key in ('fsr1', 'sharpen', 'sharpness', 'rcas', 'rcas_strength', 'object_motion',
+                    'live_resolution'):
             self.assertNotIn(key, self.app.vars)
         self.assertEqual(self.save_state(), 'disabled')
         self.app.var('vsync', 'ini').set(False)
@@ -178,7 +179,6 @@ class HiddenUpscalingTest(LauncherOverTemporaryFiles):
                 self.assertEqual(after[key], before[key], key)
         self.app.var('ui_language', 'app').set('ru')
         self.app.save()
-        self.assertNotIn('upscaler', self.app.vars)
         self.assertEqual(launcher.load_ini()[0]['upscaler'], 'fsr4')
 
 
@@ -248,6 +248,35 @@ class EverySettingSavesTest(LauncherOverTemporaryFiles):
         self.assertEqual(reopened.control_vars['key']['cross'].get(), 'Q')
         self.assertEqual(reopened.control_vars['pad']['cross'].get(), 'b')
         self.assertEqual(str(reopened.save_button['state']), 'disabled')
+
+class SupportPopupTest(LauncherOverTemporaryFiles):
+    def test_close_only_three_times_then_dont_show_again_works(self):
+        before = set(self.root.winfo_children())  # the launcher's own hidden windows
+
+        def popup():
+            self.app.support_popup()
+            self.root.update()
+            boxes = [w for w in self.root.winfo_children() if isinstance(w, tk.Toplevel) and w not in before]
+            texts = []
+            for box in boxes:
+                stack = [box]
+                while stack:
+                    widget = stack.pop()
+                    stack.extend(widget.winfo_children())
+                    if isinstance(widget, ttk.Checkbutton):
+                        texts.append(widget)
+            return boxes, texts
+        for _start in range(3):
+            boxes, checks = popup()
+            self.assertEqual((len(boxes), checks), (1, []))  # only Close the first three times
+            self.app.support_close()
+        boxes, checks = popup()
+        self.assertEqual(len(checks), 1)  # the fourth: "Don't show this again"
+        checks[0].invoke()
+        self.app.support_close()
+        self.assertEqual(popup()[0], [])  # never again
+        self.assertIsNone(self.app.support_close)
+
 
 if __name__ == '__main__':
     unittest.main()
