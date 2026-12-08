@@ -197,6 +197,36 @@ bool Runtime::Transit(VideoCore::Image* image, vk::ImageLayout dst_layout,
                       std::optional<VideoCore::SubresourceRange> subres_range) {
     BeforeImageAccess();
     if (scene_targets) scene_targets->NativeAccess(*image, dst_access);
+    // gow3: a guest multisampled image gets no upload from guest memory (RefreshImage), and a
+    // new Vulkan image has undefined content (on reused device memory: an older image's bytes).
+    // Its backing is cleared to zero on its first transition, through GetBarriers so that the
+    // tracked layout stays right. A backing filled by SetBackingSamples has left eUndefined.
+    auto* backing = image->backing;
+    if (backing->state.layout == vk::ImageLayout::eUndefined &&
+        backing->subresource_states.empty() && image->info.guest_samples > 1 &&
+        !image->info.props.is_block) [[unlikely]] {
+        scheduler.EndRendering();
+        image->GetBarriers(image_barriers, vk::ImageLayout::eTransferDstOptimal,
+                           vk::AccessFlagBits2::eTransferWrite, vk::PipelineStageFlagBits2::eClear);
+        FlushBarriers();
+        const vk::ImageSubresourceRange range{
+            .aspectMask = image->aspect_mask,
+            .baseMipLevel = 0,
+            .levelCount = VK_REMAINING_MIP_LEVELS,
+            .baseArrayLayer = 0,
+            .layerCount = VK_REMAINING_ARRAY_LAYERS,
+        };
+        const bool is_depth = image->info.props.is_depth;
+        scheduler.Record([handle = image->GetImage(), range, is_depth](vk::CommandBuffer cmdbuf) {
+            if (is_depth) {
+                cmdbuf.clearDepthStencilImage(handle, vk::ImageLayout::eTransferDstOptimal,
+                                              vk::ClearDepthStencilValue{}, range);
+            } else {
+                cmdbuf.clearColorImage(handle, vk::ImageLayout::eTransferDstOptimal,
+                                       vk::ClearColorValue{}, range);
+            }
+        });
+    }
     const size_t prev_num_barriers = static_cast<size_t>(image_barriers.size());
     image->GetBarriers(image_barriers, dst_layout, dst_access, dst_stage, subres_range);
     return image_barriers.size() != prev_num_barriers;
@@ -417,9 +447,23 @@ void Runtime::CopyImage(VideoCore::Image* src, VideoCore::Image* dst) {
 
 void Runtime::CopyImageWithBuffer(VideoCore::Image* src, VideoCore::Image* dst,
                                   const VideoCore::Buffer* buffer, u64 offset) {
-    const u32 num_mips = std::min(src->info.resources.levels, dst->info.resources.levels);
+    // gow3 (#251): without VK_KHR_maintenance8 (Intel Arc) every depth <-> colour copy comes here, and a
+    // 2048 Zone race copies a 1-layer image into a 4-layer one. As CopyImage does, the copy takes the
+    // layers and the area both images have (mip 0), where an assert stopped the game.
     const u32 num_layers = std::min(src->info.resources.layers, dst->info.resources.layers);
-    ASSERT(src->info.resources.layers == dst->info.resources.layers && num_mips == 1);
+    const vk::Extent3D extent{std::min(src->info.size.width, dst->info.size.width),
+                              std::min(src->info.size.height, dst->info.size.height),
+                              std::min(src->info.size.depth, dst->info.size.depth)};
+    if (src->info.resources.layers != dst->info.resources.layers ||
+        src->info.resources.levels != 1 || dst->info.resources.levels != 1) [[unlikely]] {
+        static bool told = false;
+        if (!std::exchange(told, true)) {
+            LOG_WARNING(Render_Vulkan,
+                        "Depth/colour copy through a buffer: {} of {} and {} layers, mip 0 of {} and {}",
+                        num_layers, src->info.resources.layers, dst->info.resources.layers,
+                        src->info.resources.levels, dst->info.resources.levels);
+        }
+    }
 
     SetBackingSamples(dst, dst->info.num_samples, false);
     SetBackingSamples(src, src->info.num_samples);
@@ -435,7 +479,7 @@ void Runtime::CopyImageWithBuffer(VideoCore::Image* src, VideoCore::Image* dst,
             .layerCount = num_layers,
         },
         .imageOffset = {0, 0, 0},
-        .imageExtent = {src->info.size.width, src->info.size.height, src->info.size.depth},
+        .imageExtent = extent,
     };
     const auto copy_size = BufferImageCopySize(buffer_copy, src->info.pixel_format);
 

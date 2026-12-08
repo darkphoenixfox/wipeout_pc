@@ -11,6 +11,7 @@ Frozen with PyInstaller (packaging/windows/package.sh) the same WipEout.exe also
 game without the window (`--play`), run.py (`--run`) and the preparation scripts (`--script`),
 so a packaged port needs no Python installation.
 """
+import base64
 import contextlib
 import glob
 import hashlib
@@ -74,7 +75,9 @@ RELEASES_PAGE = 'https://github.com/AbdelmoumenDeghbouche/wipeout_pc/releases/la
 REPO_PAGE = 'https://github.com/AbdelmoumenDeghbouche/wipeout_pc'
 KOFI_URL = 'https://ko-fi.com/abd_dbh'
 PAYPAL_EMAIL = 'a.deghbouche@esi-sba.dz'
-SUPPORT_CLOSE_ONLY = 3  # the first three starts offer only Close; "Don't show this again" from the fourth
+# Requests from the support box go to the maintainer's private Discord channel (a webhook: it can
+# post there, not read).
+REQUESTS_HOOK = base64.b64decode('aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3MvMTU3OTQ1MzMzMDY4ODgzNTYxNi9XMXdUbjROX2lwMHJBQ3VBMUxqcTNvUmJKaS1td2RMZEhyank2TGNCQWNySHBGMEs3UEZrcUhlNzk0TTg1UXhQVUJQSA==').decode()
 UPDATE_DIR = Path(tempfile.gettempdir()) / 'gow3-update'
 
 # A fork's own version and releases (launcher/fork_info.py, a file upstream does not have): what
@@ -1977,7 +1980,7 @@ class Launcher:
         self.play_button.pack(side='right', padx=(self.px(10), self.px(24)), pady=self.px(11))
         self.save_button = ttk.Button(bar, text=_('Save', 'Сохранить'), command=self.save, state='disabled')
         self.save_button.pack(side='right', pady=self.px(11))
-        if WINDOWS:  # next to Save: on the Advanced page players did not find it
+        if can_update():  # next to Save (on the Advanced page players did not find it); Linux: the AppImage
             ttk.Button(bar, text=_('Check for updates', 'Проверить обновления'),
                        command=lambda: threading.Thread(target=self.check_update, args=(True,), daemon=True).start()
                        ).pack(side='right', padx=self.px((0, 6)), pady=self.px(11))
@@ -3855,28 +3858,15 @@ class Launcher:
         now.focus_set()
 
     def support_popup(self):
-        """The support box over the launcher at each start: Ko-fi and PayPal. It holds the window
-        until it is closed by hand; from the fourth time it offers "Don't show this again"
-        (support.json in the settings folder counts the times)."""
+        """The support box over the launcher at every start: Ko-fi and PayPal. It holds the window
+        until Close, Escape or the window's X closes it; the next start shows it again."""
         tk, ttk = self.tk, self.ttk
-        path = CONFIG_DIR / 'support.json'
-        state = load_json(path, {})
-        state = state if isinstance(state, dict) else {}
-        if state.get('hidden'):
-            return
-        shown = (state.get('shown') if isinstance(state.get('shown'), int) else 0) + 1
-        with contextlib.suppress(OSError):
-            atomic_write(path, json.dumps({'shown': shown}))
         win = tk.Toplevel(self.root, bg=PANEL)
         win.title(APP_NAME)
         win.transient(self.root)
         win.resizable(False, False)
-        hide = tk.BooleanVar(value=False)
 
         def close(_event=None):
-            if hide.get():
-                with contextlib.suppress(OSError):
-                    atomic_write(path, json.dumps({'shown': shown, 'hidden': True}))
             self.support_close = None
             win.destroy()
         self.support_close = close
@@ -3891,6 +3881,12 @@ class Launcher:
             side='left', padx=(0, self.px(12)))
         tk.Label(head, text=_('Enjoying the port?', 'Нравится порт?'), bg=PANEL, fg=TEXT,
                  font=self.heading_font(20)).pack(side='left')
+        tk.Label(win, text=_('Thank you to everyone who has donated. You are the reason I keep working on this port and '
+                             'pushing it forward, even with a busy schedule.',
+                             'Спасибо всем, кто уже поддержал проект. Благодаря вам я продолжаю работать над этим портом '
+                             'и развивать его, даже при плотном графике.'),
+                 bg=PANEL, fg=ACCENT_HI, font=self.font(UI_FONT, 10, 'bold'), wraplength=self.px(500),
+                 justify='left').pack(anchor='w', padx=pad, pady=(self.px(10), 0))
         tk.Label(win, text=_('I make this port in my free time, and every update is free. If it gave you a good race, a small tip '
                              'helps me keep the fixes and new features coming.',
                              'Я делаю этот порт в свободное время, и все обновления бесплатны. Если он подарил вам хорошую '
@@ -3931,12 +3927,70 @@ class Launcher:
                  bg=PANEL, fg=MUTED, font=self.font(UI_FONT, 9), wraplength=self.px(500), justify='left').pack(anchor='w')
         ttk.Button(more, text=_('Star on GitHub', 'Звезда на GitHub'), style='Link.TButton',
                    command=lambda: open_url(REPO_PAGE)).pack(anchor='w', pady=(self.px(2), 0))
-        tk.Frame(win, bg=LINE, height=self.px(1)).pack(fill='x', padx=pad, pady=(self.px(16), 0))
+
+        # Requests: they go to the maintainer's private channel (send_request).
+        tk.Frame(win, bg=LINE, height=self.px(1)).pack(fill='x', padx=pad, pady=(self.px(14), 0))
+        ask = tk.Frame(win, bg=PANEL)
+        ask.pack(fill='x', padx=pad, pady=(self.px(12), 0))
+        tk.Label(ask, text=_('Request a feature or report a bug', 'Попросить функцию или сообщить об ошибке'), bg=PANEL,
+                 fg=TEXT, font=self.heading_font(14)).pack(anchor='w')
+        tk.Label(ask, text=_('Donors first, and everyone is welcome: ask for a feature, or tell me about a bug you could '
+                             'not report on GitHub. It comes straight to me.',
+                             'Сначала для тех, кто поддержал проект, но писать могут все: попросите функцию или '
+                             'расскажите об ошибке, о которой не смогли сообщить на GitHub. Сообщение придёт прямо мне.'),
+                 bg=PANEL, fg=MUTED, font=self.font(UI_FONT, 9), wraplength=self.px(500), justify='left').pack(
+            anchor='w', pady=(self.px(2), self.px(6)))
+        request = tk.Text(ask, height=3, width=1, wrap='word', bg=CARD, fg=TEXT, insertbackground=TEXT,
+                          relief='flat', font=self.font(UI_FONT, 10), highlightthickness=self.px(1),
+                          highlightbackground=LINE, highlightcolor=ACCENT)
+        request.pack(fill='x')
+        row = tk.Frame(ask, bg=PANEL)
+        row.pack(fill='x', pady=(self.px(6), 0))
+        tk.Label(row, text=_('Your name or contact (optional; donors: the name you gave)',
+                             'Имя или контакт (необязательно; если вы донатили: имя, которое вы указали)'),
+                 bg=PANEL, fg=MUTED, font=self.font(UI_FONT, 9)).pack(anchor='w')
+        contact = ttk.Entry(row)
+        contact.pack(fill='x', pady=(self.px(2), 0))
+
+        tk.Frame(win, bg=LINE, height=self.px(1)).pack(fill='x', padx=pad, pady=(self.px(14), 0))
         bottom = tk.Frame(win, bg=PANEL)
         bottom.pack(fill='x', padx=pad, pady=(self.px(12), self.px(20)))
-        if shown > SUPPORT_CLOSE_ONLY:
-            ttk.Checkbutton(bottom, text=_("Don't show this again", 'Больше не показывать'), variable=hide).pack(side='left')
         ttk.Button(bottom, text=_('Close', 'Закрыть'), command=close).pack(side='right')
+        send = ttk.Button(bottom, text=_('Send request', 'Отправить'))
+        send.pack(side='right', padx=(0, self.px(8)))
+        status = tk.Label(bottom, text='', bg=PANEL, fg=MUTED, font=self.font(UI_FONT, 9), wraplength=self.px(300),
+                          justify='left')
+        status.pack(side='left')
+
+        def show(text, color=MUTED, again=True):  # the box may be closed by the time an answer comes
+            with contextlib.suppress(tk.TclError):
+                status.configure(text=text, fg=color)
+                send.configure(state='normal' if again else 'disabled')
+
+        def submit():
+            text = request.get('1.0', 'end').strip()
+            if not text:
+                show(_('Write your request first.', 'Сначала напишите запрос.'))
+                return
+            show(_('Sending…', 'Отправка…'), again=False)
+
+            def work(who=contact.get().strip()):
+                try:
+                    send_request(text, who)
+                except OSError as error:
+                    self.ui_calls.put(lambda e=error: show(
+                        _('Could not send it ({}). Try again later.', 'Не удалось отправить ({}). Попробуйте позже.')
+                        .format(e), CONFLICT))
+                    return
+
+                def sent():
+                    show(_('Sent. Thank you!', 'Отправлено. Спасибо!'), ACCENT_HI, again=False)
+                    with contextlib.suppress(tk.TclError):
+                        request.delete('1.0', 'end')
+                        win.after(60000, lambda: show(''))  # one request a minute
+                self.ui_calls.put(sent)
+            threading.Thread(target=work, daemon=True).start()
+        send.configure(command=submit)
 
         win.update_idletasks()  # in the middle of the launcher
         root = self.root
@@ -4364,6 +4418,18 @@ def latest_release():
     url = next((asset['browser_download_url'] for asset in release.get('assets', [])
                 if asset.get('name', '').lower().endswith(kind)), None)
     return version, url, release.get('html_url') or RELEASES_PAGE, whats_new(release.get('body') or '')
+
+
+def send_request(text, contact, opener=urllib.request.urlopen):
+    """Posts a request from the support box to the maintainer's channel (REQUESTS_HOOK). Raises
+    OSError when it does not arrive."""
+    embed = {'title': f'{APP_NAME} {VERSION} · {"Windows" if WINDOWS else "Linux"}', 'description': text[:4000],
+             'fields': [{'name': 'Contact', 'value': contact[:1000] or '-'}]}
+    body = json.dumps({'username': 'Port launcher', 'embeds': [embed], 'allowed_mentions': {'parse': []}})
+    request = urllib.request.Request(REQUESTS_HOOK, data=body.encode('utf-8'), headers={
+        'Content-Type': 'application/json', 'User-Agent': 'wipeout-launcher'})  # Discord refuses urllib's own agent
+    with opener(request, timeout=20):
+        pass
 
 
 def download_update(url, archive, progress=None, opener=urllib.request.urlopen, whole_zip=True):
